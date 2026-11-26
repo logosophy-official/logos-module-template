@@ -23,11 +23,15 @@ uvx cookiecutter logos-module-template
 
 | Variável | Default | Descrição |
 |----------|---------|-----------|
-| `project_slug` | `logos-meu-modulo` | Nome do repositório/pacote (hífens) |
-| `package_name` | derivado do slug | Pacote importável (`src/<package_name>/`) |
+| `project_slug` | `logos-meu-modulo` | Nome do repositório e do `name` no `pyproject.toml` — **kebab-case** (`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`) |
+| `package_name` | derivado do slug | Pacote importável (`src/<package_name>/`) — **snake_case** (`^[a-z][a-z0-9]*(_[a-z0-9]+)*$`) |
 | `module_class` | derivado do slug | Classe do módulo CDI (ex.: `LogosMeuModuloModule`) |
 | `project_description` | texto padrão | Descrição no `pyproject.toml` e README |
 | `version` | `0.1.0` | Versão inicial do pacote |
+
+Os nomes são validados pelo hook `hooks/pre_gen_project.py`: se `project_slug`
+não for kebab-case ou `package_name` não for snake_case, a geração aborta com
+erro e nada é criado.
 
 ## O que o projeto gerado traz
 
