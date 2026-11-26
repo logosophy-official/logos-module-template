@@ -55,3 +55,49 @@ CI em `.github/workflows/ci.yml`: `test` em push/PR (usa secret
 `FURY_READ_TOKEN`); `publish` em tags `v*` (usa secret `FURY_TOKEN`,
 `fury push` para `push.fury.io/logosophy/`). Para publicar:
 `git tag v0.1.0 && git push origin v0.1.0`.
+
+## Filosofias do projeto (logos)
+
+- **Motor genérico, lógica no módulo**: o `logos-cli` não sabe nada do seu
+  domínio. Toda lógica vive neste pacote, registrado via CDI — o motor só
+  descobre recursos `cli.command:*` por convenção (regex `Group`) e delega.
+- **Descoberta por convenção, não por configuração**: adicionar um comando é
+  registrar um recurso `cli.command:<nome>`; não se altera o motor.
+- **CDI como cola**: `Application(modules=[...])` compõe contextos; cada módulo
+  faz `context.nested(Container({...}))`. Injeção vai pelo construtor via
+  parâmetros do `Service(...)`.
+- **CLI como application**: a app é apontada por `LOGOS_APP_URL`/`--app-url`
+  no formato `modulo:variavel`; a raiz do projeto é achada subindo até o
+  `pyproject.toml`.
+- **Uma responsabilidade por recurso**: ex. o repositório de crons tem um
+  único `create_or_update` (upsert) — trocar só o status é chamar o mesmo
+  método com `status=` e os demais campos `None`.
+- **Falha explícita e cedo**: erros de domínio são exceções próprias com
+  mensagem clara (ex.: `ValueError("cron não encontrado: ...")`).
+
+## Padrões de codificação (seguidos no logos-cli/logos-cdi)
+
+- Contratos são `ABC` com `@abstractmethod` (corpo `...`); comandos suivent
+  `AbstractCommand` (`define_arguments` + `execute`).
+- `define_arguments` sempre termina com `super().define_arguments(parser)`;
+  os argumentos são lidos pela property `arguments` (usa `parse_known_args`,
+  tolerando flags globais do CLI).
+- Type hints em todas as assinaturas; atributos internos com `_` prefixo;
+  `__init__` explícito com `super().__init__()`.
+- Exceções de domínio próprias por pacote, herdando de `Exception`/`ValueError`,
+  com docstring curta dizando o contrato (ex.: `class CronError(ValueError)`).
+- Recursos CDI nomeados por prefixo (`cli.command:hello`), registrados com
+  `Service('pacote.modulo.Classe', {...})`; referências com `Reference`,
+  classes por string com `Class`, grupos por `Group(r'^prefixo\:(?P<name>.*)')`.
+- Imports: stdlib, linha em branco, third-party, linha em branco, local;
+  duas linhas em branco entre definições de top level (PEP 8).
+- Docstring em classes com decisões não óbvias (ex.: por que SQLite usa WAL +
+  `BEGIN IMMEDIATE`);Evite comentários óbvios.
+- Concorrência: `ThreadPoolExecutor(max_workers=...)` com limites via argumento
+  de CLI; persistência SQLite com `Lock` + transações `BEGIN IMMEDIATE`.
+- Testes em camadas: unitário com stubs locais (classes `Stub*`), integração
+  montando `Application(modules=[CLIModule(), <Module>()])` com
+  `monkeypatch`/`capsys`, e e2e via `subprocess` chamando o entry point com
+  `LOGOS_APP_URL`/`PYTHONPATH` no env. Fixture `autouse` no `conftest.py`
+  reseta `sys.argv`.
+
