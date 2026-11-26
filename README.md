@@ -25,7 +25,7 @@ uvx cookiecutter logos-module-template
 |----------|---------|-----------|
 | `project_slug` | `logos-meu-modulo` | Nome do repositório e do `name` no `pyproject.toml` — **kebab-case** (`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`) |
 | `package_name` | derivado do slug | Pacote importável (`src/<package_name>/`) — **snake_case** (`^[a-z][a-z0-9]*(_[a-z0-9]+)*$`) |
-| `module_class` | derivado do slug | Classe do módulo CDI (ex.: `LogosMeuModuloModule`) |
+| `module_class` | derivado do slug | Classe do módulo CDI — **CamelCase** (`^[A-Z][a-zA-Z0-9]*$`, ex.: `LogosMeuModuloModule`) |
 | `project_description` | texto padrão | Descrição no `pyproject.toml` e README |
 | `version` | `0.1.0` | Versão inicial do pacote |
 
