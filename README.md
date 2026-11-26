@@ -40,6 +40,8 @@ erro e nada é criado.
 - módulo CDI de exemplo registrando `cli.command:hello`
 - `main.py` expondo a `Application` (`LOGOS_APP_URL=main:app`)
 - testes pytest de registro/execução do comando
+- `AGENTS.md` com contexto para agentes de IA (arquitetura do logos,
+  convenções de nomes, como adicionar comandos, comandos uv e publicação)
 - CI em GitHub Actions: `test` (push/PR, usa `FURY_READ_TOKEN`) e
   `publish` no Gemfury em tags `v*` (usa `FURY_TOKEN`)
 
