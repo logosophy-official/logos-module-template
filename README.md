@@ -1,70 +1,43 @@
 # logos-module-template
 
-Template para criar **módulos do logos-cli**: pacotes Python que registram
-comandos `cli.command:<nome>` via CDI e são descobertos pelo comando `logos`.
+Template [cookiecutter](https://cookiecutter.readthedocs.io/) para criar
+**módulos do logos-cli**: pacotes Python que registram comandos
+`cli.command:<nome>` via CDI e são descobertos pelo comando `logos`.
 
-## Como usar
-
-1. No GitHub, clique em **Use this template** → **Create a new repository**
-   (ou gere com cookiecutter, se preferir).
-2. Renomeie o pacote: `src/logos_module_template/` → `src/logos_<meu_modulo>/`,
-   `logos-module-template` → `logos-<meu-modulo>` no `pyproject.toml`,
-   `TemplateModule` → `<MeuModulo>Module`, e as referências no `main.py` e nos testes.
-3. Adicione seus comandos em `src/logos_<meu_modulo>/commands.py` e registre-os
-   no módulo CDI em `src/logos_<meu_modulo>/__init__.py`.
-
-## Estrutura
-
-```
-logos-module-template/
-├── pyproject.toml                  # deps logos-cdi + logos-cli (index privado Gemfury)
-├── main.py                         # expõe `app` (Application) — usado com LOGOS_APP_URL=main:app
-├── src/logos_module_template/
-│   ├── __init__.py                 # TemplateModule: registra cli.command:hello
-│   └── commands.py                 # HelloCommand (exemplo de AbstractCommand)
-├── tests/
-│   ├── conftest.py
-│   └── test_module.py              # testa registro e execução do comando
-└── .github/workflows/ci.yml        # test (push/PR) + publish no Gemfury (tags v*)
-```
-
-## Desenvolvendo
+## Uso
 
 ```bash
-uv sync --dev        # instala logos-cdi e logos-cli do index privado do Fury
-uv run pytest -q     # roda os testes
-logos hello --name Elielton   # LOGOS_APP_URL=main:app por padrão neste repo
+uvx cookiecutter gh:logosophy/logos-module-template
+# responde o project_slug (ex.: logos-meu-modulo); package_name e module_class
+# são derivados automaticamente
 ```
 
-> O index `https://pypi.fury.io/logosophy/` é privado: configure
-> `UV_INDEX_FURY_USERNAME=<token>` (senha vazia) ou um `~/.netrc` com
-> `machine pypi.fury.io`.
+Ou interativo apontando pro clone local:
 
-## Adicionando um comando
-
-```python
-from argparse import ArgumentParser
-
-from logos_cli.abstract import AbstractCommand
-
-
-class PingCommand(AbstractCommand):
-
-    def define_arguments(self, argument_parser: ArgumentParser) -> None:
-        argument_parser.add_argument('--target', default='pong')
-        super().define_arguments(argument_parser)
-
-    def execute(self) -> None:
-        print(f'ping:{self.arguments.target}')
+```bash
+git clone https://github.com/logosophy/logos-module-template
+uvx cookiecutter logos-module-template
 ```
 
-e registre no módulo:
+## Variáveis
 
-```python
-'cli.command:ping': Service('logos_<meu_modulo>.commands.PingCommand', {}),
-```
+| Variável | Default | Descrição |
+|----------|---------|-----------|
+| `project_slug` | `logos-meu-modulo` | Nome do repositório/pacote (hífens) |
+| `package_name` | derivado do slug | Pacote importável (`src/<package_name>/`) |
+| `module_class` | derivado do slug | Classe do módulo CDI (ex.: `LogosMeuModuloModule`) |
+| `project_description` | texto padrão | Descrição no `pyproject.toml` e README |
+| `version` | `0.1.0` | Versão inicial do pacote |
 
-## Publicando
+## O que o projeto gerado traz
 
-O CI publica no Gemfury (`push.fury.io/logosophy/`) ao pushar uma tag `v*`
-(ex.: `git tag v0.1.0 && git push origin v0.1.0`) usando o secret `FURY_TOKEN`.
+- `pyproject.toml` com `logos-cdi` + `logos-cli` do index privado Gemfury
+  (`pypi.fury.io/logosophy/`) e build `uv_build`
+- módulo CDI de exemplo registrando `cli.command:hello`
+- `main.py` expondo a `Application` (`LOGOS_APP_URL=main:app`)
+- testes pytest de registro/execução do comando
+- CI em GitHub Actions: `test` (push/PR, usa `FURY_READ_TOKEN`) e
+  `publish` no Gemfury em tags `v*` (usa `FURY_TOKEN`)
+
+O CI deste template valida que a geração produz um projeto que passa nos
+testes (`uv lock` + `uv sync` + `pytest` no projeto gerado).

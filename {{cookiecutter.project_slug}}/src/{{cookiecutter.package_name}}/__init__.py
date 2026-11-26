@@ -4,9 +4,9 @@ from logos_cdi.container import Container
 from logos_cdi.resources import Service
 
 
-class TemplateModule(AbstractModule):
+class {{ cookiecutter.module_class }}(AbstractModule):
 
     def define_context(self, context: AbstractContext) -> AbstractContext:
         return context.nested(Container({
-            'cli.command:hello': Service('logos_module_template.commands.HelloCommand', {}),
+            'cli.command:hello': Service('{{ cookiecutter.package_name }}.commands.HelloCommand', {}),
         }))

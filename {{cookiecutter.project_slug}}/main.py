@@ -1,11 +1,11 @@
 from logos_cdi.application import Application
 
 from logos_cli import CLIModule
-from logos_module_template import TemplateModule
+from {{ cookiecutter.package_name }} import {{ cookiecutter.module_class }}
 
 app = Application(
     modules=[
         CLIModule(),
-        TemplateModule(),
+        {{ cookiecutter.module_class }}(),
     ]
 )

@@ -1,10 +1,10 @@
 [project]
-name = "logos-module-template"
-version = "0.1.0"
-description = "Template para criar módulos do logos-cli: pacotes que registram comandos cli.command:* via CDI"
+name = "{{ cookiecutter.project_slug }}"
+version = "{{ cookiecutter.version }}"
+description = "{{ cookiecutter.project_description }}"
 readme = "README.md"
 requires-python = ">=3.14"
-keywords = ["logos", "cli", "cdi", "command-line", "template"]
+keywords = ["logos", "cli", "cdi", "command-line"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/logosophy/logos-module-template"
+Repository = "https://github.com/logosophy/{{ cookiecutter.project_slug }}"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]

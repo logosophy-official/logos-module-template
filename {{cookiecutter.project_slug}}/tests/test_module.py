@@ -4,12 +4,12 @@ from logos_cdi.application import Application
 
 from logos_cli import CLIModule
 from logos_cli.delegator import DelegatorCommand
-from logos_module_template import TemplateModule
-from logos_module_template.commands import HelloCommand
+from {{ cookiecutter.package_name }} import {{ cookiecutter.module_class }}
+from {{ cookiecutter.package_name }}.commands import HelloCommand
 
 
 def make_app():
-    return Application(modules=[CLIModule(), TemplateModule()])
+    return Application(modules=[CLIModule(), {{ cookiecutter.module_class }}()])
 
 
 def test_module_registers_hello_command():
