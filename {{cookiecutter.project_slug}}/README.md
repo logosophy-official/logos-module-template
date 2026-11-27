@@ -42,6 +42,14 @@ Crie a classe em `src/{{ cookiecutter.package_name }}/commands.py` estendendo
 'cli.command:ping': Service('{{ cookiecutter.package_name }}.commands.PingCommand', {}),
 ```
 
+## Skills
+
+- Skills **deste módulo** ficam em `src/{{ cookiecutter.package_name }}/skills/<slug>/SKILL.md`
+  (commitidas, empacotadas no wheel).
+- Para usar no projeto: `logos collect:skills` copia as skills dos módulos da
+  aplicação e do `logos-cdi` para `.vibe/skills/<slug>/` — e `.vibe/` está no
+  `.gitignore`, então as coletadas não são commitadas.
+
 ## Publicando
 
 O CI publica no Gemfury ao pushar uma tag `v*`

@@ -40,6 +40,14 @@ uv run logos hello --name X  # roda o comando de exemplo (usa main.py)
 uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi para .vibe/skills/ deste projeto (IAs leem dali)
 ```
 
+## Padrão de skills
+
+- **Skills do módulo** ficam em `src/{{ cookiecutter.package_name }}/skills/<slug>/SKILL.md`
+  (commitidas; entram no wheel como package data).
+- **Skills coletadas no projeto** vão para `.vibe/skills/<slug>/` via
+  `logos collect:skills` e **não são commitadas** (`.vibe/` está no `.gitignore`).
+```
+
 ## Como adicionar um comando
 
 1. Crie a classe em `src/{{ cookiecutter.package_name }}/commands.py`
