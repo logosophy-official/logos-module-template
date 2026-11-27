@@ -47,8 +47,9 @@ Crie a classe em `src/{{ cookiecutter.package_name }}/commands.py` estendendo
 - Skills **deste módulo** ficam em `src/{{ cookiecutter.package_name }}/skills/<slug>/SKILL.md`
   (commitidas, empacotadas no wheel).
 - Para usar no projeto: `logos collect:skills` copia as skills dos módulos da
-  aplicação e do `logos-cdi` para `.vibe/skills/<slug>/` — e `.vibe/` está no
-  `.gitignore`, então as coletadas não são commitadas.
+  aplicação e do `logos-cdi` para `.vibe/skills/<slug>/`. O Vibe lê só
+  `.vibe/skills` (`skill_paths` em `.vibe/config.toml`, commitado); as skills
+  coletadas não são commitadas (`.vibe/skills/` no `.gitignore`).
 
 ## Publicando
 

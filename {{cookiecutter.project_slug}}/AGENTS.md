@@ -45,7 +45,10 @@ uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi par
 - **Skills do módulo** ficam em `src/{{ cookiecutter.package_name }}/skills/<slug>/SKILL.md`
   (commitidas; entram no wheel como package data).
 - **Skills coletadas no projeto** vão para `.vibe/skills/<slug>/` via
-  `logos collect:skills` e **não são commitadas** (`.vibe/` está no `.gitignore`).
+  `logos collect:skills` e **não são commitadas** (`.vibe/skills/` está no
+  `.gitignore`). O Vibe só precisa de `skill_paths = [".vibe/skills"]` em
+  `.vibe/config.toml` (commitado) — o `src/` não entra mais no `skill_paths`,
+  pois o collect já traz as skills do módulo pra cá.
 ```
 
 ## Como adicionar um comando
