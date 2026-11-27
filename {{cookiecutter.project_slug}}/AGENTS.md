@@ -37,18 +37,18 @@ arquivo antes de alterar o projeto.
 uv lock && uv sync --dev     # instala deps (precisa do token do Fury)
 uv run pytest -q             # testes
 uv run logos hello --name X  # roda o comando de exemplo (usa main.py)
-uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi para .vibe/skills/ deste projeto (IAs leem dali)
+uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi para .agents/skills/ deste projeto (IAs leem dali)
 ```
 
 ## Padrão de skills
 
 - **Skills do módulo** ficam em `src/{{ cookiecutter.package_name }}/skills/<slug>/SKILL.md`
   (commitidas; entram no wheel como package data).
-- **Skills coletadas no projeto** vão para `.vibe/skills/<slug>/` via
-  `logos collect:skills` e **não são commitadas** (`.vibe/skills/` está no
-  `.gitignore`). O Vibe só precisa de `skill_paths = [".vibe/skills"]` em
-  `.vibe/config.toml` (commitado) — o `src/` não entra mais no `skill_paths`,
-  pois o collect já traz as skills do módulo pra cá.
+- **Skills coletadas no projeto** vão para `.agents/skills/<slug>/` via
+  `logos collect:skills` e **não são commitadas** (`.agents/skills/` está no
+  `.gitignore`). `.agents/skills/` é o padrão aberto agentskills.io: descoberto
+  automaticamente, sem `skill_paths` no config — o collect já traz as skills
+  do módulo pra cá, então não aponte config pro `src/` (duplicaria).
 ```
 
 ## Como adicionar um comando

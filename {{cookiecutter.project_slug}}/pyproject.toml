@@ -14,7 +14,7 @@ classifiers = [
 ]
 dependencies = [
     "logos-cdi>=0.3.0",
-    "logos-cli>=0.2.0",
+    "logos-cli>=0.3.0",
 ]
 
 [project.urls]
