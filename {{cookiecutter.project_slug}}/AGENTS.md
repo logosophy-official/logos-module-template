@@ -37,7 +37,7 @@ arquivo antes de alterar o projeto.
 uv lock && uv sync --dev     # instala deps (precisa do token do Fury)
 uv run pytest -q             # testes
 uv run logos hello --name X  # roda o comando de exemplo (usa main.py)
-uv run logos skills          # copia as skills do logos-cdi para .vibe/skills/ deste projeto (IAs leem dali)
+uv run logos collect:skills  # copia as skills do logos-cdi para .vibe/skills/ deste projeto (IAs leem dali)
 ```
 
 ## Como adicionar um comando
