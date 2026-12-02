@@ -25,7 +25,7 @@ if not PACKAGE_RE.fullmatch(package):
 
 if not MODULE_RE.fullmatch(module):
     sys.exit(
-        f"module_class invalido: {module!r}. Use CamelCase (ex.: LogosMeuModuloModule): "
+        f"module_class invalido: {module!r}. Use CamelCase (ex.: MeuModuloModule): "
         "primeira letra maiuscula, letras e numeros, sem underscores. "
         "Esse valor vira o nome da classe do modulo CDI."
     )
