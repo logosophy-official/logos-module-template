@@ -1,7 +1,7 @@
 {
   "project_slug": "logos-meu-modulo",
   "package_name": "{{ cookiecutter.project_slug.replace('-', '_') }}",
-  "module_class": "{{ cookiecutter.project_slug.title().replace('-', '') }}Module",
+  "module_class": "{{ cookiecutter.project_slug.removeprefix('logos-').title().replace('-', '') }}Module",
   "project_description": "Módulo do logos-cli: registra comandos cli.command:* via CDI",
   "version": "0.1.0",
   "_copy_without_render": [
