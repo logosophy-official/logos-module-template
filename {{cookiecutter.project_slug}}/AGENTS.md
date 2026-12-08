@@ -47,9 +47,11 @@ uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi par
   extensões Python (`ms-python.python`, `ms-python.vscode-pylance`) e
   **Mistral Vibe** (`mistralai.mistral-vibe-code`); o `postCreateCommand`
   faz `uv sync --dev` no `.venv`.
-- O token do Gemfury entra pela env local `FURY_READ_TOKEN`: exporte antes
-  de abrir o container e ele é repassado como `UV_INDEX_FURY_PASSWORD`
-  (usuário `logosophy`) — nunca commitado.
+- O CLI do Gemfury (`fury`) é instalado no container via
+  `.devcontainer/post-create.sh` (deb `gemfury/cli` v1.0.1, amd64/arm64).
+- O token de leitura entra pela env local `FURY_READ_TOKEN` (repassado como
+  `UV_INDEX_FURY_PASSWORD`, usuário `logosophy`) e o de publicação pela env
+  local `FURY_TOKEN` (usada por `fury push`) — nunca commitados.
 
 ## Padrão de skills
 

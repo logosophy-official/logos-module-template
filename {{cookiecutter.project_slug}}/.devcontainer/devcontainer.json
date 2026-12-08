@@ -7,9 +7,10 @@
   },
   "containerEnv": {
     "UV_INDEX_FURY_USERNAME": "logosophy",
-    "UV_INDEX_FURY_PASSWORD": "${localEnv:FURY_READ_TOKEN}"
+    "UV_INDEX_FURY_PASSWORD": "${localEnv:FURY_READ_TOKEN}",
+    "FURY_TOKEN": "${localEnv:FURY_TOKEN}"
   },
-  "postCreateCommand": "uv python install 3.14 && uv sync --dev",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
   "customizations": {
     "vscode": {
       "extensions": [
