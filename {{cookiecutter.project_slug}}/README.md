@@ -30,10 +30,9 @@ uv run pytest -q
 uv run logos hello --name Elielton
 ```
 
-> O index `https://pypi.fury.io/logosophy/` é privado: configure
-> `UV_INDEX_FURY_USERNAME=logosophy` e `UV_INDEX_FURY_PASSWORD=<token>`.
-> No devcontainer isso é automático: exporte `FURY_READ_TOKEN` na máquina
-> host antes de abrir o container.
+> O index `https://pypi.fury.io/logosophy/` é privado. Autenticação e
+> demais convenções do projeto estão detalhadas no `AGENTS.md`; no
+> devcontainer a auth é automática ao exportar `FURY_READ_TOKEN` no host.
 
 ## Adicionando um comando
 
