@@ -42,7 +42,7 @@ uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi par
 
 ## Devcontainer (VS Code)
 
-- `.devcontainer/devcontainer.json` sobe um container Debian Bookworm com
+- `.devcontainer/devcontainer.json` sobe um container Ubuntu 24.04 com
   `uv` e Python 3.14 (feature `ghcr.io/astral-sh/devcontainer-features/uv`),
   extensões Python (`ms-python.python`, `ms-python.vscode-pylance`) e
   **Mistral Vibe** (`mistralai.mistral-vibe-code`); o `postCreateCommand`
