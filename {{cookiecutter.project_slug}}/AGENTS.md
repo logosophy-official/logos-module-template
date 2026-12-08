@@ -62,7 +62,6 @@ uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi par
   `.gitignore`). `.agents/skills/` é o padrão aberto agentskills.io: descoberto
   automaticamente, sem `skill_paths` no config — o collect já traz as skills
   do módulo pra cá, então não aponte config pro `src/` (duplicaria).
-```
 
 ## Como adicionar um comando
 
@@ -102,7 +101,7 @@ CI em `.github/workflows/ci.yml`: `test` em push/PR (usa secret
 
 ## Padrões de codificação (seguidos no logos-cli/logos-cdi)
 
-- Contratos são `ABC` com `@abstractmethod` (corpo `...`); comandos suivent
+- Contratos são `ABC` com `@abstractmethod` (corpo `...`); comandos seguem
   `AbstractCommand` (`define_arguments` + `execute`).
 - `define_arguments` sempre termina com `super().define_arguments(parser)`;
   os argumentos são lidos pela property `arguments` (usa `parse_known_args`,
@@ -110,7 +109,7 @@ CI em `.github/workflows/ci.yml`: `test` em push/PR (usa secret
 - Type hints em todas as assinaturas; atributos internos com `_` prefixo;
   `__init__` explícito com `super().__init__()`.
 - Exceções de domínio próprias por pacote, herdando de `Exception`/`ValueError`,
-  com docstring curta dizando o contrato (ex.: `class CronError(ValueError)`).
+  com docstring curta dizendo o contrato (ex.: `class CronError(ValueError)`).
 - Recursos CDI nomeados por prefixo (`cli.command:hello`), registrados com
   `Service('pacote.modulo.Classe', {...})`; referências com `Reference`,
   classes por string com `Class`, grupos por `Group(r'^prefixo\:(?P<name>.*)')`.
