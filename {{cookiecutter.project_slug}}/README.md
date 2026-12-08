@@ -10,6 +10,8 @@ Gerado a partir de [logos-module-template](https://github.com/logosophy/logos-mo
 {{ cookiecutter.project_slug }}/
 ├── pyproject.toml                  # deps logos-cdi + logos-cli (index privado Gemfury)
 ├── main.py                         # expõe `app` (Application) — LOGOS_APP_URL=main:app
+├── AGENTS.md                       # contexto para agentes de IA
+├── .devcontainer/                  # VS Code: uv, Python 3.14, extensões, CLI fury
 ├── src/{{ cookiecutter.package_name }}/
 │   ├── __init__.py                 # {{ cookiecutter.module_class }}: registra cli.command:hello
 │   └── commands.py                 # HelloCommand (exemplo de AbstractCommand)
@@ -25,12 +27,12 @@ Gerado a partir de [logos-module-template](https://github.com/logosophy/logos-mo
 uv lock              # gera o uv.lock (index privado do Fury)
 uv sync --dev
 uv run pytest -q
-logos hello --name Elielton
+uv run logos hello --name Elielton
 ```
 
-> O index `https://pypi.fury.io/logosophy/` é privado: configure
-> `UV_INDEX_FURY_USERNAME=<token>` (senha vazia) ou um `~/.netrc` com
-> `machine pypi.fury.io`.
+> O index `https://pypi.fury.io/logosophy/` é privado. Autenticação e
+> demais convenções do projeto estão detalhadas no `AGENTS.md`; no
+> devcontainer a auth é automática ao exportar `FURY_READ_TOKEN` no host.
 
 ## Adicionando um comando
 
