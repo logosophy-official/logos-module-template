@@ -1,0 +1,27 @@
+{
+  "name": "{{ cookiecutter.project_slug }}",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/astral-sh/devcontainer-features/uv:latest": {}
+  },
+  "containerEnv": {
+    "UV_INDEX_FURY_USERNAME": "logosophy",
+    "UV_INDEX_FURY_PASSWORD": "${localEnv:FURY_READ_TOKEN}"
+  },
+  "postCreateCommand": "uv python install 3.14 && uv sync --dev",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "mistralai.mistral-vibe-code"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

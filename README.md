@@ -44,6 +44,9 @@ erro e nada é criado.
   convenções de nomes, como adicionar comandos, comandos uv e publicação)
 - CI em GitHub Actions: `test` (push/PR, usa `FURY_READ_TOKEN`) e
   `publish` no Gemfury em tags `v*` (usa `FURY_TOKEN`)
+- `.devcontainer/devcontainer.json` (VS Code): uv + Python 3.14 via feature
+  oficial do uv, extensões Python e Mistral Vibe, e Gemfury injetado da env
+  local `FURY_READ_TOKEN` (token nunca commitado)
 
 O CI deste template valida que a geração produz um projeto que passa nos
 testes (`uv lock` + `uv sync` + `pytest` no projeto gerado).

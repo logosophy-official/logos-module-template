@@ -28,8 +28,8 @@ arquivo antes de alterar o projeto.
 - Python >= 3.14, gerenciado com `uv` (build backend `uv_build`).
 - Dependências `logos-cdi` e `logos-cli` vêm do index privado Gemfury
   `https://pypi.fury.io/logosophy/` — autenticar com
-  `UV_INDEX_FURY_USERNAME=<token>` e senha vazia (ou `~/.netrc` com
-  `machine pypi.fury.io`).
+  `UV_INDEX_FURY_USERNAME=logosophy` e
+  `UV_INDEX_FURY_PASSWORD=<token>`.
 
 ## Comandos úteis
 
@@ -39,6 +39,17 @@ uv run pytest -q             # testes
 uv run logos hello --name X  # roda o comando de exemplo (usa main.py)
 uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi para .agents/skills/ deste projeto (IAs leem dali)
 ```
+
+## Devcontainer (VS Code)
+
+- `.devcontainer/devcontainer.json` sobe um container Debian Bookworm com
+  `uv` e Python 3.14 (feature `ghcr.io/astral-sh/devcontainer-features/uv`),
+  extensões Python (`ms-python.python`, `ms-python.vscode-pylance`) e
+  **Mistral Vibe** (`mistralai.mistral-vibe-code`); o `postCreateCommand`
+  faz `uv sync --dev` no `.venv`.
+- O token do Gemfury entra pela env local `FURY_READ_TOKEN`: exporte antes
+  de abrir o container e ele é repassado como `UV_INDEX_FURY_PASSWORD`
+  (usuário `logosophy`) — nunca commitado.
 
 ## Padrão de skills
 
