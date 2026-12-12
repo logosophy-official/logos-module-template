@@ -19,9 +19,6 @@ jobs:
       - name: Generate project from template
         run: uvx cookiecutter --no-input -o /tmp/gen .
       - name: Lock, sync and test the generated project
-        env:
-          UV_INDEX_FURY_USERNAME: ${{ secrets.FURY_READ_TOKEN }}
-          UV_INDEX_FURY_PASSWORD: ''
         run: |
           cd /tmp/gen/logos-meu-modulo
           uv lock
