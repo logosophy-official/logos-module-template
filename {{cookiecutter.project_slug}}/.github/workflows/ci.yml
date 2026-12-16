@@ -50,4 +50,4 @@ jobs:
       - name: Publish to Gemfury
         env:
           FURY_TOKEN: ${{ secrets.FURY_TOKEN }}
-        run: fury push --yes --no-input dist/*
+        run: fury push --public --yes --no-input dist/*

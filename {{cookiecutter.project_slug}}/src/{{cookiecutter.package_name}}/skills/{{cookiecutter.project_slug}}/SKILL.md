@@ -17,4 +17,4 @@ os comandos ficam em `src/{{ cookiecutter.package_name }}/commands.py`.
   (`define_arguments` + `execute`) e registre-os no módulo com
   `Service('{{ cookiecutter.package_name }}.commands.<Classe>', {})`.
 - Rode os testes com `uv run pytest -q`.
-- Publique no Gemfury com uma tag `v*` (CI faz `fury push`).
+- Publique no Gemfury com uma tag `v*` (CI faz `fury push --public`).

@@ -65,7 +65,7 @@ uv run logos collect:skills  # coleta skills dos módulos da app + logos-cdi par
 
 CI em `.github/workflows/ci.yml`: `test` em push/PR (usa secret
 `FURY_READ_TOKEN`); `publish` em tags `v*` (usa secret `FURY_TOKEN`,
-`fury push` para `push.fury.io/logosophy/`). Para publicar:
+`fury push --public` para `push.fury.io/logosophy/` (pacote público por padrão). Para publicar:
 `git tag v0.1.0 && git push origin v0.1.0`.
 
 ## Filosofias do projeto (logos)
